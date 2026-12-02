@@ -10,6 +10,26 @@ const others = pcs.filter((pc) => pc.budgetStatus !== 'within');
   <section class="hero">
     <div class="hero-copy">
       <div>
+        <!-- From Uiverse.io by StealthWorm - https://uiverse.io/StealthWorm/cuddly-wasp-46
+             MIT License, Copyright (c) StealthWorm (thierry) -->
+        <div class="hs-tars">
+          <label class="hs-tars-control"><input type="checkbox" /> 動きを停止</label>
+          <div class="hs-tars-slot" aria-hidden="true">
+            <div class="hs-tars-ring">
+              <div class="hs-tars-assembly">
+                {[0, 1, 2, 3].map(() => (
+                  <div class="hs-tars-unit">
+                    <div class="hs-tars-shape">
+                      <div class="hs-tars-front"></div><div class="hs-tars-back"></div>
+                      <div class="hs-tars-left"></div><div class="hs-tars-right"></div>
+                      <div class="hs-tars-top"></div><div class="hs-tars-bottom"></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
         <p class="kicker">HOME SERVER PC INDEX / 2026</p>
         <h1><span>自宅サーバー</span><span>PC図鑑</span></h1>
         <p class="hero-lead">完成総額10万円以内で、24時間365日動かす。ミニPC・中古PCを、スペックだけではなく実測・総額・電気代で比較します。</p>
@@ -77,3 +97,98 @@ const others = pcs.filter((pc) => pc.budgetStatus !== 'within');
     <a class="button" href={`${base}guide/`}>自宅サーバー導入ガイドへ</a>
   </section>
 </BaseLayout>
+
+<style>
+  /* From Uiverse.io by StealthWorm - https://uiverse.io/StealthWorm/cuddly-wasp-46
+     MIT License, Copyright (c) StealthWorm (thierry) */
+  .hs-tars {
+    --hs-tars-size: 128px;
+    --hs-tars-scale: .6666667;
+    --hs-tars-edge: var(--accent);
+    --hs-tars-face: var(--panel);
+    --hs-tars-led: var(--accent-2);
+    display: flex; align-items: flex-end; gap: 12px; margin: 0 0 20px;
+    flex-wrap: wrap;
+  }
+  .hs-tars-slot {
+    order: -1; position: relative; flex: 0 0 var(--hs-tars-size);
+    width: var(--hs-tars-size); height: var(--hs-tars-size);
+  }
+  .hs-tars-control { display: inline-flex; align-items: center; gap: 5px; font: 600 10px/1.4 var(--mono); color: var(--ink-soft); cursor: pointer; }
+  .hs-tars-control input { margin: 0; accent-color: var(--ink); }
+  .hs-tars-ring {
+    position: absolute; left: 50%; top: 50%; width: 192px; height: 192px;
+    transform: translate(-50%, -50%) scale(var(--hs-tars-scale));
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 6.4px solid var(--hs-tars-edge);
+    background: var(--ink); overflow: hidden;
+  }
+  .hs-tars-assembly {
+    position: absolute; height: 100px; width: 130px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    transform-style: preserve-3d;
+    animation: hs-tars-spin 6s ease-in-out 1s infinite;
+  }
+  .hs-tars-unit {
+    position: relative; display: flex; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    animation: hs-tars-flip 3s ease-in infinite both;
+  }
+  .hs-tars-unit:nth-child(1) { animation-delay: 1s; }
+  .hs-tars-unit:nth-child(2) { animation-delay: 1.3s; }
+  .hs-tars-unit:nth-child(3) { animation-delay: 1.6s; }
+  .hs-tars-unit:nth-child(4) { animation-delay: 1.9s; }
+  .hs-tars-shape { width: 100%; height: 100%; transform-style: preserve-3d; position: relative; }
+  .hs-tars-shape div {
+    display: block; position: absolute; border-radius: 2px;
+    background: var(--hs-tars-face); border: 2px solid var(--hs-tars-edge);
+    box-shadow: inset 0 0 0 2px var(--hs-tars-edge);
+  }
+  .hs-tars-front, .hs-tars-back, .hs-tars-left, .hs-tars-right { width: 30px; height: 100px; }
+  .hs-tars-front { transform: rotateY(0deg) translateZ(15px); overflow: hidden; }
+  .hs-tars-back { transform: rotateX(180deg) translateZ(15px); }
+  .hs-tars-left { left: 15px; transform: rotateY(-90deg) translateZ(0px); }
+  .hs-tars-right { left: 15px; transform: rotateY(90deg) translateZ(-30px); }
+  .hs-tars-top, .hs-tars-bottom { width: 30px; height: 30px; top: 25px; }
+  .hs-tars-top { transform: rotateX(90deg) translateZ(40px); }
+  .hs-tars-bottom { transform: rotateX(-90deg) translateZ(60px); }
+  .hs-tars-unit:nth-child(2) .hs-tars-front::before,
+  .hs-tars-unit:nth-child(3) .hs-tars-front::before {
+    content: ''; position: absolute; width: 85%; height: 20px; left: 0; top: 20%;
+    background: var(--ink); border: 2px solid var(--hs-tars-edge);
+  }
+  .hs-tars-unit:nth-child(2) .hs-tars-front::after,
+  .hs-tars-unit:nth-child(3) .hs-tars-front::after {
+    content: ''; position: absolute; width: 100%; height: 20px; left: 0; top: 20%;
+    background-image: radial-gradient(circle, var(--hs-tars-led) 2px, transparent 2.5px);
+    background-size: 20px 5px; animation: hs-tars-led-move 2s linear infinite alternate-reverse;
+  }
+  .hs-tars-unit:is(:first-child,:last-child) :is(.hs-tars-front,.hs-tars-left,.hs-tars-right)::before,
+  .hs-tars-unit:is(:first-child,:last-child) .hs-tars-back::before {
+    content: ''; position: absolute; width: 95%; height: 5px; left: 0; top: 25%;
+    border: 1px solid var(--hs-tars-edge);
+  }
+  .hs-tars-unit:is(:first-child,:last-child) .hs-tars-back::before { top: 69%; }
+  .hs-tars:has(input:checked) :is(.hs-tars-assembly,.hs-tars-unit),
+  .hs-tars:has(input:checked) .hs-tars-front::after { animation-play-state: paused; }
+  @keyframes hs-tars-flip {
+    0% { transform: translateZ(0) rotateX(0); }
+    50%,100% { transform: translateZ(0) rotateX(-360deg); }
+  }
+  @keyframes hs-tars-spin {
+    0% { transform: translateX(0) rotateY(0); }
+    50% { transform: translateX(0) rotateY(180deg); }
+    100% { transform: translateX(0) rotateY(360deg); }
+  }
+  @keyframes hs-tars-led-move {
+    0% { transform: translateX(20px); }
+    100% { transform: translateX(-10px); }
+  }
+  @media (max-width: 560px) {
+    .hs-tars { --hs-tars-size: 96px; --hs-tars-scale: .5; margin-bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hs-tars-assembly, .hs-tars-unit, .hs-tars-front::after { animation: none !important; }
+    .hs-tars-control { display: none; }
+  }
+</style>
