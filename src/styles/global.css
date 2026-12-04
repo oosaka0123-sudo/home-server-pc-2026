@@ -123,8 +123,12 @@ a{color:inherit} img{max-width:100%;display:block} button,input,select{font:inhe
 .site-footer strong{display:block;margin-top:9px;font-size:clamp(1.3rem,3vw,2.4rem);letter-spacing:-.04em}
 .footer-links{display:flex;flex-wrap:wrap;gap:14px;align-self:start}.footer-links a{font:700 11px/1.2 var(--mono);color:var(--accent)}
 .footer-note{grid-column:1/-1;max-width:60rem;margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line-dark);color:rgba(255,255,255,.52);font-size:.8rem}
-.js [data-reveal]{opacity:0;transform:translateY(18px)}
-.js [data-reveal].is-visible{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+/* Shared scroll enhancements: no layout shift and no hidden content by default. */
+.hs-scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:100;background:var(--accent);box-shadow:0 0 1px var(--ink);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+.hs-scroll-progress[hidden]{display:none}
+.hs-revealed{animation:hs-fade-up 500ms ease-out var(--hs-reveal-delay,0ms) backwards}
+.hs-revealed:focus-within{animation:none}
+@keyframes hs-fade-up{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @media (min-width:861px){.menu-button{display:none}}
 @media (max-width:860px){
   .desktop-nav{display:none}.site-header{padding-right:68px}.menu-button{display:flex;flex-direction:column;justify-content:center;position:absolute;right:10px;top:9px}
@@ -148,7 +152,7 @@ a{color:inherit} img{max-width:100%;display:block} button,input,select{font:inhe
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .js [data-reveal]{opacity:1;transform:none}
+  .hs-revealed{animation:none!important}
 }
 
 .pc-photo-link{display:block;margin:-28px -28px 22px;text-decoration:none}
